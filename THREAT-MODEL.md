@@ -37,7 +37,7 @@ Gitleaks no histórico completo com trava A51 (`[extend] useDefault = true` obri
 DAST semanal com OWASP ZAP contra o site publicado (falha com alerta HIGH), uptime horário conferindo 200 + bundle + CSP, console-check headless a cada push (A39: zero mensagens), homepage e topics configurados no nascimento.
 
 ### 2.9 Canário A49
-Canary token (web bug) plantado no README e aqui: **ressalva registrada em 15/12/2026:** a geração pela rota web do canarytokens.org ficou aguardando aprovação do cartão de envio (POST /generate bloqueado, HTTP 403 policy_denied) e a rota alternativa canarytokens.com também não retornou token nesta passada. Plantar a URL https do canário aqui e no THREAT-MODEL assim que a geração sair — nunca inventar URL, nunca acessá-la. O workflow `canary-trava.yml` já está no repo e reprova enquanto a URL não estiver plantada, para a ressalva não virar esquecimento. — nunca acessado por nós; se disparar, alguém acessou a URL plantada. O workflow `canary-trava.yml` falha se a URL sumir de qualquer um dos dois arquivos (lê os arquivos, nunca acessa a URL).
+Canary token (web bug) plantado no README e aqui em 15/12/2026: https://canarytokens.com/articles/imbt8dyfny9igd5luhzhq06zw/submit.aspx — nunca acessado por nós; se disparar, alguém acessou a URL plantada. Tipo URL, nunca credencial. O workflow `canary-trava.yml` falha se a URL sumir de qualquer um dos dois arquivos (lê os arquivos, nunca acessa a URL).
 
 ## 3. Cobertura por catálogo (A57–A64)
 

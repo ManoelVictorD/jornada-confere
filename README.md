@@ -54,7 +54,7 @@ Estrutura: `src/lib/regras.js` (dados da virada com fonte + parâmetros editáve
 
 PWA 100% local: CSP restritiva, DOM via `textContent` (dado do usuário nunca vira HTML), service worker que só cacheia o shell público, CI com testes, fuzzing, Gitleaks (trava A51), TruffleHog, Semgrep, CodeQL, Trivy, ZAP, OSSF Scorecard, SBOM, trava do canário (A49) e console silencioso. Detalhes em [THREAT-MODEL.md](THREAT-MODEL.md) e [SECURITY.md](SECURITY.md).
 
-Canary token (A49): **ressalva registrada em 15/12/2026:** a geração pela rota web do canarytokens.org ficou aguardando aprovação do cartão de envio (POST /generate bloqueado, HTTP 403 policy_denied) e a rota alternativa canarytokens.com também não retornou token nesta passada. Plantar a URL https do canário aqui e no THREAT-MODEL assim que a geração sair — nunca inventar URL, nunca acessá-la. O workflow `canary-trava.yml` já está no repo e reprova enquanto a URL não estiver plantada, para a ressalva não virar esquecimento.
+Canary token (A49): tripwire de detecção — https://canarytokens.com/articles/imbt8dyfny9igd5luhzhq06zw/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós. Plantado em 15/12/2026; o workflow `canary-trava.yml` falha se a URL sumir daqui ou do THREAT-MODEL (lê os arquivos, nunca acessa a URL).
 
 ## Licença
 

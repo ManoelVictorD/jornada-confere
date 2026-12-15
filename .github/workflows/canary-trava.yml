@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - name: Conferir a URL do canário nos dois arquivos (sem acessá-la)
         run: |
-          padrao='https://[a-z0-9]+\.canarytokens\.(com|org)/'
+          padrao='https://canarytokens\.com/[A-Za-z0-9/._-]+'
           for arquivo in README.md THREAT-MODEL.md; do
             if ! grep -Eq "$padrao" "$arquivo"; then
               echo "FALHOU (A49): URL do canário ausente em $arquivo — o canário não pode sumir em silêncio."
