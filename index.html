@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jornada Confere — sua escala e seu holerite de dezembro já estão na jornada de 42h?</title>
+<meta name="description" content="Confira a virada da jornada para 42h semanais com 2 folgas em 16/12/2026: divisor 220 → 210, hora extra antes/depois, escala de dezembro e relatório para pedir a memória de cálculo. Grátis, offline, sem cadastro. Simulação educativa.">
+<meta name="theme-color" content="#3b1454">
+<!--
+  CSP via meta (GitHub Pages não permite header). Sem a diretiva de
+  framing: ela só vale por header e o navegador emite mensagem no
+  console (baseline A39). A proteção contra framing é o frame-buster
+  em JS (frame-buster.js), registrado no THREAT-MODEL.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" href="#/">Jornada&nbsp;Confere<small>42h • 2 folgas • divisor 210</small></a>
+    <nav aria-label="Navegação principal">
+      <a href="#holerite">Holerite</a>
+      <a href="#escala">Escala</a>
+      <a href="#relatorio">Relatório</a>
+      <a href="#salvas">Salvas</a>
+      <a href="#fontes">Fontes</a>
+    </nav>
+    <span class="selo-offline" id="selo-rede" role="status">Offline pronto</span>
+  </div>
+</header>
+<main id="app" aria-live="polite">
+  <noscript><p class="erro">O Jornada Confere precisa de JavaScript para funcionar — todo o cálculo é local, no seu aparelho.</p></noscript>
+</main>
+<footer class="rodape">
+  <p>Jornada Confere — simulação educativa, sem certeza jurídica e sem vínculo com empregador, sindicato ou órgão público. Confira o texto oficial, a sua convenção coletiva e o espelho de ponto. Seus números ficam no seu aparelho.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
