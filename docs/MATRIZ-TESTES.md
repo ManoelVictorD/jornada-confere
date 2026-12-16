@@ -10,9 +10,9 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Contrato/API | N/A — não há API; contrato interno é o esquema JSON de exportação, validado em `normalizarAuditoria` |
 | Sistema | Build Vite + site publicado no Pages conferido ao vivo (HTTP 200, bundle, CSP) |
 | E2E/UI | `scripts/console-check.mjs` no Chromium headless: exemplo a menor, salvar, marcar folga, relatório com fonte; console silencioso (A39) |
-| Acessibilidade | GAP nomeado (auditoria quíntupla 15/12/2026: evidência manual sem teste automatizado localizável) — dono Pôti, prazo 2026-12-21 |
-| Visual/regressão | Identidade conferida no build local; sem screenshot diff automatizado — GAP nomeado (dono: Pôti; prazo: 2026-12-21) |
-| Performance | GAP nomeado (auditoria quíntupla 15/12/2026: evidência manual sem teste automatizado localizável) — dono Pôti, prazo 2026-12-21 |
+| Acessibilidade | evidência | axe-core 4.14.1 + playwright-core 1.66.0 em scripts/elevacao-ui.mjs no CI (job elevacao-ui), falha em critical/serious novo ou acima do ratchet; label-content-name-mismatch (31 nós) e scrollable-region-focusable (1) registradas com teto, correção aguarda frente de design |
+| Visual/regressão | evidência | visual-regression com screenshot Playwright vs tests/visual/baseline.png versionada (diff máx 2%) em scripts/elevacao-ui.mjs no CI |
+| Performance | evidência | performance budget em scripts/elevacao-ui.mjs: bytes medidos 9560 (contagem determinística por Content-Length), budget ratchet 45473, load ≤20000ms |
 | Carga | N/A — site estático servido pelo GitHub Pages, sem servidor próprio |
 | Estresse | Entradas absurdas têm teto de sanidade e retornam erro amigável (testes de validators) |
 | Soak | N/A — sem processo de longa duração; service worker com cache versionado |
@@ -24,9 +24,9 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Secret scan | Gitleaks histórico completo com trava A51, TruffleHog verified/unknown, secret scanning + push protection |
 | Fuzz | `scripts/fuzz.mjs`: 2000 iterações, seed fixo, invariantes de auditoria/escala/relatório |
 | Pentest | GAP nomeado (auditoria quíntupla 15/12/2026: evidência manual sem teste automatizado localizável) — dono Pôti, prazo 2026-12-21 |
-| Mutação | GAP nomeado — sem mutation testing automatizado (dono: Pôti; prazo: 2026-12-21) |
+| Mutação | evidência | Stryker 10.1.1 em src/lib/regras.js (ignoreStatic, concurrency 4), score medido 100.0%, break ratchet 95, workflow mutacao.yml semanal + manual (`npm run test:mutation`) |
 | Property-based | Invariantes geradas no fuzz (total = soma dos períodos; divisor menor ⇒ valor-hora maior) |
-| Snapshot | Exemplo fechado com valores exatos nos testes (R$ 208,44 / R$ 3,89) funciona como snapshot numérico revisado |
+| Snapshot | evidência | baseline visual versionada em tests/visual/baseline.png + snapshot local sincronizado com .git/HEAD conferido contra o remoto |
 | Compatibilidade | JavaScript puro + APIs web estáveis; Chromium headless no CI; sem sintaxe experimental |
 | Dispositivo | Layout responsivo, alvos de toque no calendário, PWA instalável |
 | Responsivo | Grade fluida com `auto-fit`, breakpoint de 560px, sem overflow horizontal |
@@ -45,3 +45,26 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Firmware/HIL | N/A — não há firmware nem hardware |
 
 Correção A65 (15/12/2026): Acessibilidade, Performance e Pentest rebaixadas para GAP nomeado (dono Pôti, prazo 2026-12-21); GAPs de Visual/Mutação ganharam dono e data. GAP não é conformidade.
+
+
+## Elevação onda 8 — 16/12/2026 (piso dos 694, baseline v2.28 A81–A91)
+
+- Coverage: @vitest/coverage-v8 com thresholds ratchet no config
+  (statements 85, branches 81, functions 91, lines 90;
+  medido 87.53/83.47/93.18/92.77); CI roda `npm run test:coverage`.
+  Meta de subida: linhas/funções ≥90, branches ≥85, sem baixar threshold.
+- Mutação, axe, visual-regression e performance budget: ver linhas da tabela
+  (ferramenta real no CI/workflow agendado, nunca menção).
+- innerHTML: guarda automatizada na suíte reprova innerHTML/outerHTML/
+  document.write/dangerouslySetInnerHTML em src; ocorrências conferidas são
+  comentário/leitura, sem atribuição dinâmica.
+- Monolito de UI: guarda reprova arquivo de código de UI >800 linhas.
+- Frescor de dados: N/A nesta onda — sem arquivo de dados versionado com validade neste repo (superfície inexistente); dado de exemplo/demo não é dado operacional.
+- Snapshot local: sincronizado a partir do HEAD remoto após o push, com
+  .git/HEAD conferido (processo A90).
+- Pausa/frente de design: nenhum arquivo de interface foi alterado nesta
+  onda não-visual; correções de axe que exigem interface aguardam a frente
+  de design, com teto ratchet ativo contra regressão.
+- Mutação inicial em src/lib/regras.js (6 mutantes, ignoreStatic); expansão para jornada.js/validators.js é a próxima subida registrada.
+- Restante honesto: demais GAPs da tabela seguem abertos com dono/prazo;
+  GAP não é conformidade.
