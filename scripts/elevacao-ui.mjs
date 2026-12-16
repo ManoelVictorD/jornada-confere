@@ -103,6 +103,17 @@ try {
   if (loadMs > BUDGET_MS) throw new Error(`budget de load estourado: ${loadMs}ms > ${BUDGET_MS}ms`);
 
   // Regressão visual (visual-regression): screenshot vs baseline versionada.
+  // Fonte determinística versionada (subset DejaVu Sans, licença livre):
+  // a pilha de fontes do sistema difere entre a máquina local e o runner
+  // do CI e deslocava o layout (diff medido 18.913% no CI sem mudança de
+  // interface). Injetada só para o screenshot, depois de axe/performance.
+  const fonte = (nome) => readFileSync(join(process.cwd(), "tests/visual", nome)).toString("base64");
+  await page.addStyleTag({ content: `
+    @font-face { font-family: "FonteElevacao"; font-weight: 400; src: url(data:font/woff2;base64,${fonte("fonte-elevacao.woff2")}) format("woff2"); }
+    @font-face { font-family: "FonteElevacao"; font-weight: 700; src: url(data:font/woff2;base64,${fonte("fonte-elevacao-Bold.woff2")}) format("woff2"); }
+    * { font-family: "FonteElevacao", sans-serif !important; }` });
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.waitForTimeout(300);
   const shot = await page.screenshot({ animations: "disabled" });
   if (process.argv.includes("--update-baseline")) {
     mkdirSync(join(process.cwd(), "tests/visual"), { recursive: true });
