@@ -109,9 +109,12 @@ try {
         console.error('FALHOU: conferência salva não apareceu na lista.');
         process.exitCode = 2;
       } else {
-        await page.getByRole('button', { name: '24 de dezembro de 2026', exact: true }).click();
+        // Nome acessível começa pelo texto visível (label-in-name, WCAG
+        // 2.5.3): "24 42h, 24 de dezembro de 2026"; após marcar, vira
+        // "24 folga, 24 de dezembro de 2026, folga marcada".
+        await page.getByRole('button', { name: /, 24 de dezembro de 2026$/ }).click();
         await page.waitForTimeout(500);
-        const folga = await page.getByRole('button', { name: '24 de dezembro de 2026, folga marcada' }).count();
+        const folga = await page.getByRole('button', { name: /, 24 de dezembro de 2026, folga marcada$/ }).count();
         const fonte = await page.getByText('EC 141/2026').count();
         if (folga === 0 || fonte === 0) {
           console.error('FALHOU: folga do dia 24 ou fonte no relatório ausentes.');
