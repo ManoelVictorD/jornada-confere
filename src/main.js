@@ -200,6 +200,8 @@ function atualizarHolerite() {
       'Informe quanto foi pago em cada período para ver o carimbo de conferência.'));
   }
   const tabela = el('table', 'contas');
+  tabela.tabIndex = 0;
+  tabela.setAttribute('aria-label', 'Tabela de contas da jornada, região rolável');
   const cab = el('tr');
   cab.appendChild(el('th', null, 'Conta'));
   cab.appendChild(el('th', 'num', 'Valor'));
@@ -285,9 +287,11 @@ function atualizarEscala() {
     const botao = el('button', `dia${iso >= viradaISO ? ' depois' : ''}${ehFolga ? ' folga' : ''}`);
     botao.type = 'button';
     botao.setAttribute('aria-pressed', String(ehFolga));
-    botao.setAttribute('aria-label', `${dia} de dezembro de 2026${ehFolga ? ', folga marcada' : ''}`);
-    botao.appendChild(document.createTextNode(String(dia)));
-    botao.appendChild(el('small', null, ehFolga ? 'folga' : (iso >= viradaISO ? '42h' : 'antes')));
+    const rotuloDia = ehFolga ? 'folga' : (iso >= viradaISO ? '42h' : 'antes');
+    // Label-in-name (WCAG 2.5.3): nome acessível começa pelo texto visível.
+    botao.setAttribute('aria-label', `${dia} ${rotuloDia}, ${dia} de dezembro de 2026${ehFolga ? ', folga marcada' : ''}`);
+    botao.appendChild(document.createTextNode(`${dia} `));
+    botao.appendChild(el('small', null, rotuloDia));
     botao.addEventListener('click', () => {
       if (folgas.has(iso)) folgas.delete(iso); else folgas.add(iso);
       atualizarEscala();
@@ -320,6 +324,8 @@ function atualizarEscala() {
       ? 'Nenhuma semana acima do limite nesta simulação.'
       : `${analise.semanasAcima} semana(s) acima do limite ou com folga faltando — veja a tabela.`)));
   const tabela = el('table', 'contas');
+  tabela.tabIndex = 0;
+  tabela.setAttribute('aria-label', 'Tabela de contas da jornada, região rolável');
   const cab = el('tr');
   for (const titulo of ['Semana', 'Trabalhado', 'Limite', 'Folgas', 'Resultado']) {
     cab.appendChild(el('th', titulo === 'Trabalhado' || titulo === 'Limite' ? 'num' : null, titulo));
@@ -353,6 +359,8 @@ secRelatorio.appendChild(el('p', null,
   'Copie, imprima ou baixe o relatório. Ele declara a fonte, os parâmetros editáveis usados e os '
   + 'limites da simulação, e traz um modelo educado de pedido da memória de cálculo ao RH.'));
 const preRelatorio = el('pre', 'relatorio');
+preRelatorio.tabIndex = 0;
+preRelatorio.setAttribute('aria-label', 'Relatório da jornada, região rolável');
 secRelatorio.appendChild(preRelatorio);
 const acoesRelatorio = el('div', 'acoes');
 const btnCopiar = el('button', null, 'Copiar relatório');
@@ -530,3 +538,4 @@ if ('serviceWorker' in navigator) {
 atualizarHolerite();
 atualizarEscala();
 renderizarSalvas();
+document.getElementById('estado-carregando')?.remove();

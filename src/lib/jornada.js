@@ -46,6 +46,7 @@ export function totalHoraExtraCentavos(salarioCentavos, divisor, adicionalPct, m
  * Auditoria do holerite separando antes/depois da virada.
  * pagoAntes/pagoDepois em centavos ou null (usuário não informou).
  * Veredito compara pago × esperado com a tolerância de arredondamento.
+ * @param {any} [entrada] valores validados em tempo de execução
  */
 export function auditarHolerite({
   salarioCentavos,
@@ -157,7 +158,8 @@ export function jornadaDiariaMediaMin(jornadaSemanalHoras, diasTrabalhados) {
   return Math.round((jornadaSemanalHoras * 60) / diasTrabalhados);
 }
 
-/** Conferência de uma semana: excesso de horas e folgas faltantes. */
+/** Conferência de uma semana: excesso de horas e folgas faltantes.
+ * @param {any} [entrada] valores validados em tempo de execução */
 export function conferirSemana({ minutosTrabalhados, folgas, limiteSemanalMin, folgasMinimas } = {}) {
   if (!minutosValidos(minutosTrabalhados)) return null;
   if (!Number.isInteger(folgas) || folgas < 0 || folgas > 7) return null;
@@ -177,6 +179,7 @@ export function conferirSemana({ minutosTrabalhados, folgas, limiteSemanalMin, f
  * de folga marcados pelo usuário. Semana que cruza a virada tem o
  * limite ponderado pelos dias de cada regra — estimativa rotulada,
  * nunca regra oficial (a interface mostra o rótulo "semana mista").
+ * @param {any} [entrada] valores validados em tempo de execução
  */
 export function analisarEscalaMes({
   ano,

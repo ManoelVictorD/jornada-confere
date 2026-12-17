@@ -8,6 +8,7 @@
     "jsdom": "^27.4.0",
     "playwright-core": "1.66.0",
     "pngjs": "7.0.0",
+    "typescript": "5.9.3",
     "vite": "^6.4.4",
     "vitest": "^5.1.2"
   },
@@ -27,7 +28,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
-    "test:ui-elevacao": "node scripts/elevacao-ui.mjs"
+    "test:ui-elevacao": "node scripts/elevacao-ui.mjs",
+    "qa-visual": "node scripts/qa-visual.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "type": "module",
   "version": "1.0.0",

@@ -6,3 +6,4 @@ coverage/
 
 # Elevação onda 8 (artefatos gerados)
 .stryker-tmp/
+visual-actual/
