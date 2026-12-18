@@ -10,7 +10,7 @@ export default defineConfig({
       include: ['src/lib/**'],
       thresholds: { statements: 85, branches: 81, functions: 91, lines: 90 },
     },
-    
+
     include: ['tests/**/*.test.js'],
     environment: 'node',
   },
