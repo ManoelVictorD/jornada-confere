@@ -42,13 +42,14 @@ body {
 .topo nav a { color: #efe8ff; text-decoration: none; padding: .35rem .7rem; border-radius: 999px; font-weight: 600; font-size: .92rem; }
 .topo nav a:hover, .topo nav a:focus-visible { background: rgba(255,255,255,.16); color: #fff; }
 .selo-offline { font-size: .75rem; font-weight: 700; background: var(--rosa); color: #fff; padding: .25rem .65rem; border-radius: 999px; }
-main { max-width: 1060px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
+/* AUD-04 21/12/2026: reserva de altura do main para o rodape nao saltar quando o app monta (CLS tablet 0,116). */
+main { max-width: 1060px; margin: 0 auto; padding: 1.4rem 1rem 3rem; min-height: 100svh; }
 .hero { padding: 1.2rem 0 .4rem; }
 .hero .kicker { text-transform: uppercase; letter-spacing: .16em; font-weight: 800; font-size: .75rem; color: var(--rosa); }
 .hero h1 { font-size: clamp(1.7rem, 4.6vw, 2.7rem); line-height: 1.12; margin: .35rem 0 .6rem; color: var(--violeta-escuro); }
 .hero p { max-width: 46rem; font-size: 1.05rem; }
 .virada-faixa {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .8rem; margin: 1.1rem 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: .8rem; margin: 1.1rem 0;
 }
 .virada-card {
   background: var(--papel); border: 1.5px dashed var(--violeta); border-radius: var(--raio);
@@ -62,7 +63,7 @@ section.bloco {
 }
 section.bloco h2 { margin-top: 0; color: var(--violeta-escuro); font-size: 1.45rem; }
 section.bloco h3 { color: var(--violeta); }
-.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .9rem; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: .9rem; }
 label.campo { display: block; font-weight: 700; font-size: .92rem; }
 label.campo small { display: block; font-weight: 500; color: var(--muted); margin-top: .15rem; }
 input[type="text"], input[type="date"], textarea {
@@ -96,11 +97,11 @@ table.contas td.num, table.contas th.num { text-align: right; font-variant-numer
 table.contas tr.total td { font-weight: 800; border-top: 2px solid var(--violeta); }
 .aviso { background: var(--amarelo-claro); border-left: 5px solid #d9a400; padding: .8rem 1rem; border-radius: 8px; }
 .erro { background: var(--rosa-claro); border-left: 5px solid var(--rosa); padding: .8rem 1rem; border-radius: 8px; font-weight: 600; }
-.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; margin: .8rem 0; }
-.calendario .cab { text-align: center; font-weight: 800; color: var(--muted); font-size: .8rem; text-transform: uppercase; }
+.calendario { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; margin: .8rem 0; }
+.calendario .cab { min-width: 0; overflow-wrap: anywhere; text-align: center; font-weight: 800; color: var(--muted); font-size: .8rem; text-transform: uppercase; }
 .dia {
   border: 1.5px solid var(--borda); background: #fff; color: var(--tinta); border-radius: 10px;
-  padding: .5rem .2rem; text-align: center; font-weight: 700; min-height: 3.4rem;
+  padding: .5rem .1rem; text-align: center; font-weight: 700; min-height: 3.4rem; min-width: 0; overflow-wrap: anywhere;
 }
 .dia small { display: block; font-weight: 600; font-size: .68rem; color: var(--muted); }
 .dia.depois { border-color: var(--violeta); background: #f1eafd; }
@@ -138,7 +139,10 @@ h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
 section,article,.card,.cartao{border-radius:10px}
 button,.botao{border-radius:10px}
 header{border-bottom:4px solid #b45309}
-table{display:block;max-width:100%;overflow-x:auto}
+.tabela-rolagem{overflow-x:auto;max-width:100%}
+.tabela-rolagem:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+.tabela-semanas table{min-width:30rem}
+table.contas th,table.contas td{overflow-wrap:anywhere}
 
 /* Estado carregando (A95): skeleton com altura reservada, sem layout
    shift; removido pelo script assim que a interface monta. */
@@ -152,3 +156,5 @@ table{display:block;max-width:100%;overflow-x:auto}
 @media (prefers-reduced-motion: reduce) {
   .estado-carregando .skeleton { animation: none; }
 }
+
+/* AUD-02 21/12/2026: calendario repeat(7,1fr) com minimo de conteudo vazava a coluna dom ate 331px em 320px; colunas minmax(0,1fr). */

@@ -28,6 +28,12 @@ function el(tag, classe, texto) {
   return node;
 }
 
+function tabelaRolavel(tabela, rotulo, classe) {
+  const wrap = el('div', 'tabela-rolagem' + (classe ? ' ' + classe : ''));
+  wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', rotulo);
+  wrap.appendChild(tabela); return wrap;
+}
+
 function campo(rotulo, nota, input) {
   const label = el('label', 'campo', rotulo);
   label.appendChild(input);
@@ -200,8 +206,6 @@ function atualizarHolerite() {
       'Informe quanto foi pago em cada período para ver o carimbo de conferência.'));
   }
   const tabela = el('table', 'contas');
-  tabela.tabIndex = 0;
-  tabela.setAttribute('aria-label', 'Tabela de contas da jornada, região rolável');
   const cab = el('tr');
   cab.appendChild(el('th', null, 'Conta'));
   cab.appendChild(el('th', 'num', 'Valor'));
@@ -219,7 +223,7 @@ function atualizarHolerite() {
     linhaConta(tabela, 'Total pago informado', formatarBRL(auditoria.pagoTotalCentavos));
     linhaConta(tabela, 'Diferença (pago − esperado)', formatarBRL(auditoria.diferencaCentavos), 'total');
   }
-  resultadoHolerite.appendChild(tabela);
+  resultadoHolerite.appendChild(tabelaRolavel(tabela, 'Tabela de contas da jornada'));
   atualizarRelatorio();
 }
 
@@ -324,8 +328,6 @@ function atualizarEscala() {
       ? 'Nenhuma semana acima do limite nesta simulação.'
       : `${analise.semanasAcima} semana(s) acima do limite ou com folga faltando — veja a tabela.`)));
   const tabela = el('table', 'contas');
-  tabela.tabIndex = 0;
-  tabela.setAttribute('aria-label', 'Tabela de contas da jornada, região rolável');
   const cab = el('tr');
   for (const titulo of ['Semana', 'Trabalhado', 'Limite', 'Folgas', 'Resultado']) {
     cab.appendChild(el('th', titulo === 'Trabalhado' || titulo === 'Limite' ? 'num' : null, titulo));
@@ -345,7 +347,7 @@ function atualizarEscala() {
         + (semana.folgasFaltantes > 0 ? `, faltam ${semana.folgasFaltantes} folga(s)` : '')));
     tabela.appendChild(tr);
   }
-  resultadoEscala.appendChild(tabela);
+  resultadoEscala.appendChild(tabelaRolavel(tabela, 'Tabela de semanas da escala de dezembro', 'tabela-semanas'));
 }
 inHorasDia.addEventListener('input', atualizarEscala);
 inJornadaAntes.addEventListener('input', atualizarEscala);

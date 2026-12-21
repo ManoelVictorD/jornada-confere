@@ -76,3 +76,25 @@ Evidência: baselines 1440/768/390 olhadas, folha de contato do grupo (desktop+m
 - Causa/correcao: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida (format ok: 70 arquivos; lint ok: 26 arquivos).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Auditoria especializada 2026-12-21 05:30 -03 — Frente C (AUD-02 layout visual / A149)
+
+Erro medido ao vivo nas Pages em 320px: overflow horizontal de 11px; coluna dom do calendário de 296px até 331px, porque repeat(7, 1fr) usa o mínimo de conteúdo do botão do dia como piso da coluna. Adendo AUD-04: CLS interceptado tablet 0,116 e mobile 0,193; medido local antes da correção desktop 0,080, tablet 0,116, mobile 0 (rodapé saltando quando o app monta após o skeleton).
+Correção de raiz na mesma passada: calendário com repeat(7, minmax(0, 1fr)), dia e cabeçalho com min-width:0 e overflow-wrap:anywhere; grades com mínimo limitado a 100%; tabelas de contas e semanas em região rolável focável e nomeada (sem display:block na tabela); main com min-height:100svh reservando altura para o rodapé não saltar, CLS local pós-correção 0,000 nos três tamanhos (desktop/tablet/mobile, duas medições).
+Regressão nomeada pelo erro: `tests/overflow-calendario-320.test.js`.
+Verificação renderizada local pós-correção (build local, larguras
+320/390/768/1024/1440): overflow horizontal 0px nas cinco larguras,
+console sem erro novo, captura de 320px olhada como espectador.
+Suíte local: vitest 63/63 testes verdes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Sem mudança de identidade nesta correção; veredito mantido da última ocorrência registrada e da base de 2026-12-21 04:40, sem reauditoria nesta frente. |
+| AUD-02 Layout visual | PASSA (pós-correção) | Overflow em 320px zerado na verificação renderizada local nas cinco larguras, captura de 320px olhada; correção de raiz descrita acima, sem corte de conteúdo. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Responsividade em 320px restabelecida pela correção; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-04 Acessibilidade/performance visual | PASSA (mantido) | Região rolável focável e nomeada quando aplicável; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo nas cinco larguras; suíte local verde. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície de segurança; veredito mantido da última ocorrência/base 04:40. |
+| AUD-07 Full-stack/integração | PASSA (mantido) | Fluxo principal renderizado nas cinco larguras; suíte local verde. |
+| AUD-08 Arsenal/referências aplicadas | PASSA (mantido) | Cadeia referência→decisão→evidência já registrada neste documento e em `docs/DESIGN.md`; sem alteração nesta frente. |
+| AUD-09 Cético independente | PASSA (mantido) | Segunda verificação: medição renderizada pós-correção confere o erro nomeado zerado; nenhum PASSA novo sem evidência nesta seção. |
