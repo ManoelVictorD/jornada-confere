@@ -9,7 +9,7 @@
     "progress"
   ],
   "thresholds": {
-    "high": 90,
+    "high": 98,
     "low": 95,
     "break": 95
   },
