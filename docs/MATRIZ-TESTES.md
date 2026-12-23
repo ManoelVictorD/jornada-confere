@@ -23,7 +23,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | SCA | `npm audit`, Trivy, Dependency Review, Socket Firewall, SBOM CycloneDX, trava A36 de versões comprometidas |
 | Secret scan | Gitleaks histórico completo com trava A51, TruffleHog verified/unknown, secret scanning + push protection |
 | Fuzz | `scripts/fuzz.mjs`: 2000 iterações, seed fixo, invariantes de auditoria/escala/relatório |
-| Pentest | GAP nomeado (auditoria quíntupla 15/12/2026: evidência manual sem teste automatizado localizável) — dono Pôti, prazo 2026-12-21 |
+| Pentest | evidência | teste adversário real em `tests/resolucao-23-12.test.js` (resolução 23/12/2026): parsers rejeitam injeção e absurdos, importação JSON hostil filtrada sem poluir protótipo, textoSeguro sem controle, interface sem innerHTML dinâmico |
 | Mutação | evidência | Stryker 10.1.1 em src/lib/regras.js (ignoreStatic, concurrency 4), score medido 100.0%, break ratchet 95, workflow mutacao.yml semanal + manual (`npm run test:mutation`) |
 | Property-based | Invariantes geradas no fuzz (total = soma dos períodos; divisor menor ⇒ valor-hora maior) |
 | Snapshot | evidência | baseline visual versionada em tests/visual/baseline.png + snapshot local sincronizado com .git/HEAD conferido contra o remoto |
@@ -44,7 +44,7 @@ Cada camada da matriz canônica com evidência neste repo ou N/A justificado por
 | Conformidade LGPD | Minimização: nenhum dado pessoal pedido, enviado ou salvo; tudo local |
 | Firmware/HIL | N/A — não há firmware nem hardware |
 
-Correção A65 (15/12/2026): Acessibilidade, Performance e Pentest rebaixadas para GAP nomeado (dono Pôti, prazo 2026-12-21); GAPs de Visual/Mutação ganharam dono e data. GAP não é conformidade.
+Correção A65 (15/12/2026), histórico superado: Acessibilidade, Performance e Pentest foram rebaixadas naquela data; as três ganharam evidência executável depois, Pentest em 23/12/2026.
 
 
 ## Elevação onda 8 — 16/12/2026 (piso dos 694, baseline v2.28 A81–A91)
@@ -66,5 +66,13 @@ Correção A65 (15/12/2026): Acessibilidade, Performance e Pentest rebaixadas pa
   onda não-visual; correções de axe que exigem interface aguardam a frente
   de design, com teto ratchet ativo contra regressão.
 - Mutação inicial em src/lib/regras.js (6 mutantes, ignoreStatic); expansão para jornada.js/validators.js é a próxima subida registrada.
-- Restante honesto: demais GAPs da tabela seguem abertos com dono/prazo;
-  GAP não é conformidade.
+- Restante honesto em 16/12/2026, superado em 23/12/2026: a linha Pentest, última aberta, fechou com teste adversário executando no CI.
+
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23, ordem do Manoel: nenhuma pendência).
+
+## Resolução ESP-14 2026-12-23 (frente F, resolução integral)
+
+Linhas GAP fechadas nesta passada: 1, todas com teste novo executando
+na suíte que o CI já roda, em `tests/resolucao-23-12.test.js`: Pentest, mais ESP-16 forced-colors e ESP-20 runbook. Nenhuma linha virou
+evidência sem teste executando ou artefato citado. Registro histórico
+anterior a esta data fica superado por esta seção.
