@@ -34,25 +34,25 @@ export const PARAMETROS_EDITAVEIS = Object.freeze([
     id: 'jornadaSemanalAntesHoras',
     rotulo: 'Jornada semanal anterior (horas)',
     valorInicial: 44,
-    nota: 'Editável — a pauta só traz o divisor anterior (220). Confira a sua jornada anterior no contrato/escala.',
+    nota: 'Editável, a pauta só traz o divisor anterior (220). Confira a sua jornada anterior no contrato/escala.',
   },
   {
     id: 'adicionalHoraExtraPct',
     rotulo: 'Adicional de hora extra (%)',
     valorInicial: 50,
-    nota: 'Editável — confira o percentual da sua convenção coletiva e do holerite.',
+    nota: 'Editável, confira o percentual da sua convenção coletiva e do holerite.',
   },
   {
     id: 'minutosPorDia',
     rotulo: 'Horas por dia trabalhado',
     valorInicial: 504, // 8h24 = 42h em 5 dias
-    nota: 'Editável — 8h24 é só a média de 42h em 5 dias; a sua escala pode distribuir diferente.',
+    nota: 'Editável, 8h24 é só a média de 42h em 5 dias; a sua escala pode distribuir diferente.',
   },
   {
     id: 'toleranciaCentavos',
     rotulo: 'Tolerância de arredondamento (centavos)',
     valorInicial: 2,
-    nota: 'Editável — diferença dentro da tolerância conta como "confere".',
+    nota: 'Editável, diferença dentro da tolerância conta como "confere".',
   },
 ]);
 

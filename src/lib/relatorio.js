@@ -9,25 +9,25 @@ import { VIRADA } from './regras.js';
 
 const VEREDITO_TEXTO = {
   confere: 'CONFERE (dentro da tolerância de arredondamento informada)',
-  'a-menor': 'A MENOR — o valor pago informado ficou abaixo do esperado nesta simulação',
-  'a-maior': 'A MAIOR — o valor pago informado ficou acima do esperado nesta simulação',
-  'sem-pago': 'SEM VALOR PAGO INFORMADO — só o esperado foi calculado',
+  'a-menor': 'A MENOR, o valor pago informado ficou abaixo do esperado nesta simulação',
+  'a-maior': 'A MAIOR, o valor pago informado ficou acima do esperado nesta simulação',
+  'sem-pago': 'SEM VALOR PAGO INFORMADO, só o esperado foi calculado',
 };
 
 export function gerarRelatorioTexto(entrada, auditoria) {
   if (!entrada || !auditoria) return '';
   const linhas = [];
-  linhas.push('JORNADA CONFERE — conferência de escala/holerite na virada de jornada');
+  linhas.push('JORNADA CONFERE, conferência de escala/holerite na virada de jornada');
   linhas.push(`Virada considerada: ${formatarDataBR(entrada.viradaISO)} `
     + `(jornada de ${VIRADA.jornadaSemanalNovaHoras}h semanais, ${VIRADA.folgasSemanaNova} folgas, `
     + `divisor ${entrada.divisorAntes} → ${entrada.divisorDepois})`);
   linhas.push(`Fonte declarada: ${VIRADA.fonte}`);
   linhas.push(VIRADA.avisoFonte);
   linhas.push('');
-  linhas.push('PARÂMETROS USADOS (todos editáveis no app — confira os seus)');
+  linhas.push('PARÂMETROS USADOS (todos editáveis no app, confira os seus)');
   linhas.push(`- Salário base mensal informado: ${formatarBRL(entrada.salarioCentavos)}`);
   linhas.push(`- Divisor antes da virada: ${entrada.divisorAntes} | depois: ${entrada.divisorDepois}`);
-  linhas.push(`- Adicional de hora extra informado: ${entrada.adicionalPct}% (editável — confira a convenção)`);
+  linhas.push(`- Adicional de hora extra informado: ${entrada.adicionalPct}% (editável, confira a convenção)`);
   linhas.push(`- Horas extras antes da virada: ${formatarMinutos(entrada.minutosAntes)}`);
   linhas.push(`- Horas extras a partir da virada: ${formatarMinutos(entrada.minutosDepois)}`);
   linhas.push('');

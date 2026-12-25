@@ -69,7 +69,7 @@ hero.appendChild(el('h1', null, 'Sua escala e seu holerite de dezembro já estã
 hero.appendChild(el('p', null,
   'A jornada cai para 42h semanais com 2 folgas a partir de 16/12/2026 e o divisor do salário '
   + 'muda de 220 para 210. Dezembro é o mês da virada: metade na regra antiga, metade na nova. '
-  + 'Confira aqui, separando antes e depois, se a hora extra e a escala acompanharam — '
+  + 'Confira aqui, separando antes e depois, se a hora extra e a escala acompanharam, '
   + 'e gere um relatório com a conta passo a passo para pedir a memória de cálculo. '
   + 'Tudo local, grátis e sem cadastro. É uma simulação educativa, sem certeza jurídica.'));
 const faixa = el('div', 'virada-faixa');
@@ -94,7 +94,7 @@ secHolerite.appendChild(el('h2', null, '1. Conferir o holerite (antes × depois 
 secHolerite.appendChild(el('p', null,
   'Informe o salário base e as horas extras de cada período. Se souber quanto foi pago em cada '
   + 'período, informe também: o erro clássico de dezembro é pagar o período novo ainda com o '
-  + 'divisor antigo (220), e ele aparece aqui na hora. Os valores abaixo são um exemplo — troque pelos seus.'));
+  + 'divisor antigo (220), e ele aparece aqui na hora. Os valores abaixo são um exemplo, troque pelos seus.'));
 
 const inSalario = entradaTexto('3.000,00');
 const inVirada = document.createElement('input');
@@ -114,11 +114,11 @@ gradeHolerite.append(
   campo('Data da virada', 'Dado da pauta: 16/12/2026. Editável se a sua categoria tiver outra data.', inVirada),
   campo('Divisor antes da virada', 'Dado da pauta: 220. Editável.', inDivisorAntes),
   campo('Divisor depois da virada', 'Dado da pauta: 210. Editável.', inDivisorDepois),
-  campo('Adicional de hora extra (%)', 'Editável — confira o percentual da sua convenção coletiva.', inAdicional),
+  campo('Adicional de hora extra (%)', 'Editável, confira o percentual da sua convenção coletiva.', inAdicional),
   campo('Horas extras antes da virada', 'Ex.: 6h00, 6:30 ou 6,5.', inHeAntes),
   campo('Horas extras a partir da virada', 'Ex.: 4h00, 4:30 ou 4,5.', inHeDepois),
-  campo('Pago de hora extra — antes (R$)', 'Opcional. No exemplo, 6h pagas certo com o divisor 220.', inPagoAntes),
-  campo('Pago de hora extra — depois (R$)', 'Opcional. No exemplo, 4h pagas com o divisor velho — veja o carimbo.', inPagoDepois),
+  campo('Pago de hora extra, antes (R$)', 'Opcional. No exemplo, 6h pagas certo com o divisor 220.', inPagoAntes),
+  campo('Pago de hora extra, depois (R$)', 'Opcional. No exemplo, 4h pagas com o divisor velho, veja o carimbo.', inPagoDepois),
 );
 secHolerite.appendChild(gradeHolerite);
 const resultadoHolerite = el('div');
@@ -190,7 +190,7 @@ function atualizarHolerite() {
   if (auditoria.veredito === 'a-menor') {
     resultadoHolerite.appendChild(el('p', null,
       `Faltam ${formatarBRL(Math.abs(auditoria.diferencaCentavos))} nesta simulação. `
-      + 'Confira se o período a partir da virada não foi pago com o divisor antigo — '
+      + 'Confira se o período a partir da virada não foi pago com o divisor antigo, '
       + `com o divisor ${entrada.divisorAntes}, o período novo daria `
       + `${formatarBRL(auditoria.esperadoDepoisDivisorVelhoCentavos)} em vez de `
       + `${formatarBRL(auditoria.esperadoDepoisCentavos)}.`));
@@ -200,7 +200,7 @@ function atualizarHolerite() {
   } else if (auditoria.veredito === 'a-maior') {
     resultadoHolerite.appendChild(el('p', null,
       `O pago informado ficou ${formatarBRL(auditoria.diferencaCentavos)} acima do esperado. `
-      + 'Pode ser DSR, adicional noturno ou outra verba somada na rubrica — confira a memória de cálculo.'));
+      + 'Pode ser DSR, adicional noturno ou outra verba somada na rubrica, confira a memória de cálculo.'));
   } else {
     resultadoHolerite.appendChild(el('p', null,
       'Informe quanto foi pago em cada período para ver o carimbo de conferência.'));
@@ -252,19 +252,19 @@ secEscala.appendChild(el('h2', null, '2. Conferir a escala de dezembro de 2026')
 secEscala.appendChild(el('p', null,
   'Toque nos dias para marcar ou desmarcar folga. Dias com borda violeta já estão na regra nova '
   + '(a partir de 16/12). A conferência compara cada semana (segunda a domingo) com o limite '
-  + 'da regra do período e com as 2 folgas — semana que cruza a virada usa limite ponderado, '
+  + 'da regra do período e com as 2 folgas, semana que cruza a virada usa limite ponderado, '
   + 'rotulado como estimativa.'));
 const inHorasDia = entradaTexto('8h24', 'text');
 const inJornadaAntes = entradaTexto('44');
 const gradeEscala = el('div', 'grade');
 gradeEscala.append(
-  campo('Horas por dia trabalhado', 'Editável — 8h24 é a média de 42h em 5 dias.', inHorasDia),
-  campo('Jornada semanal anterior (horas)', 'Editável — a pauta só traz o divisor anterior (220).', inJornadaAntes),
+  campo('Horas por dia trabalhado', 'Editável, 8h24 é a média de 42h em 5 dias.', inHorasDia),
+  campo('Jornada semanal anterior (horas)', 'Editável, a pauta só traz o divisor anterior (220).', inJornadaAntes),
 );
 secEscala.appendChild(gradeEscala);
 const calendario = el('div', 'calendario');
 calendario.setAttribute('role', 'group');
-calendario.setAttribute('aria-label', 'Calendário de dezembro de 2026 — toque para marcar folga');
+calendario.setAttribute('aria-label', 'Calendário de dezembro de 2026, toque para marcar folga');
 secEscala.appendChild(calendario);
 const legenda = el('div', 'legenda');
 legenda.append(
@@ -326,7 +326,7 @@ function atualizarEscala() {
     + `Total marcado: ${formatarMinutos(analise.totalMinutos)} trabalhadas e ${analise.totalFolgas} folgas. `
     + (analise.semanasAcima === 0
       ? 'Nenhuma semana acima do limite nesta simulação.'
-      : `${analise.semanasAcima} semana(s) acima do limite ou com folga faltando — veja a tabela.`)));
+      : `${analise.semanasAcima} semana(s) acima do limite ou com folga faltando, veja a tabela.`)));
   const tabela = el('table', 'contas');
   const cab = el('tr');
   for (const titulo of ['Semana', 'Trabalhado', 'Limite', 'Folgas', 'Resultado']) {
@@ -337,7 +337,7 @@ function atualizarEscala() {
     const tr = el('tr');
     tr.appendChild(el('td', null,
       `${formatarDataBR(semana.inicioISO)} a ${formatarDataBR(semana.fimISO)}`
-      + `${semana.mista ? ' (mista — estimativa)' : ''}${semana.parcial ? ' (parcial)' : ''}`));
+      + `${semana.mista ? ' (mista, estimativa)' : ''}${semana.parcial ? ' (parcial)' : ''}`));
     tr.appendChild(el('td', 'num', formatarMinutos(semana.minutos)));
     tr.appendChild(el('td', 'num', formatarMinutos(semana.limiteMin)));
     tr.appendChild(el('td', null, String(semana.folgas)));
@@ -382,7 +382,7 @@ btnCopiar.addEventListener('click', async () => {
     await navigator.clipboard.writeText(preRelatorio.textContent);
     avisar('Relatório copiado.');
   } catch {
-    avisar('Não foi possível copiar automaticamente — selecione o texto do relatório.');
+    avisar('Não foi possível copiar automaticamente, selecione o texto do relatório.');
   }
 });
 btnImprimir.addEventListener('click', () => window.print());
@@ -427,7 +427,7 @@ function renderizarSalvas() {
     const auditoria = auditarHolerite(item);
     const caixa = el('div', 'salva');
     caixa.appendChild(el('strong', null,
-      item.rotulo || `Salário ${formatarBRL(item.salarioCentavos)} — virada ${formatarDataBR(item.viradaISO)}`));
+      item.rotulo || `Salário ${formatarBRL(item.salarioCentavos)}, virada ${formatarDataBR(item.viradaISO)}`));
     caixa.appendChild(el('p', null, auditoria
       ? `Esperado ${formatarBRL(auditoria.esperadoTotalCentavos)}`
         + (auditoria.pagoTotalCentavos !== null
@@ -513,9 +513,9 @@ secFontes.appendChild(el('p', null, VIRADA.avisoFonte));
 const listaLimites = el('ul');
 for (const texto of [
   'Simulação educativa: não é parecer jurídico, não promete certeza e não substitui sindicato, advogado ou o RH.',
-  'Não considera DSR sobre horas extras, adicional noturno, banco de horas, faltas, atrasos nem verbas específicas da sua convenção coletiva — some manualmente se fizerem parte da sua rubrica.',
+  'Não considera DSR sobre horas extras, adicional noturno, banco de horas, faltas, atrasos nem verbas específicas da sua convenção coletiva, some manualmente se fizerem parte da sua rubrica.',
   'Adicional de hora extra, jornada anterior, horas por dia e tolerância são parâmetros editáveis, rotulados na tela; só 42h, 2 folgas, divisor 220 → 210 e a data de 16/12/2026 vêm da fonte declarada.',
-  'Semana da escala que cruza a virada usa limite ponderado pelos dias de cada regra — estimativa para você perguntar, não regra oficial.',
+  'Semana da escala que cruza a virada usa limite ponderado pelos dias de cada regra, estimativa para você perguntar, não regra oficial.',
   'Tudo roda no seu aparelho: nenhum número é enviado para servidor algum.',
 ]) {
   listaLimites.appendChild(el('li', null, texto));
