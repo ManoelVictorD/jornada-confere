@@ -13,3 +13,11 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Encarregado pelo tratamento, artigo 41 da LGPD, registro de 2026-12-28
+
+O fluxo real deste produto é local: salário, escala, folgas e minutos de hora extra são digitados na página, calculados no navegador e guardados só no armazenamento local do aparelho de quem usa. Nada disso é enviado a servidor do projeto, e não há conta, telemetria nem compartilhamento.
+
+Encarregado indicado para este repositório: o mantenedor do projeto, conta ManoelVictorD no GitHub, no papel de canal de comunicação com titulares e com a ANPD para este produto. Canal real já existente: issue pelos templates do repositório, conforme o SUPPORT.md, sem dado pessoal, sem holerite e sem print com salário na issue. Tema sensível ou falha de segurança segue o canal privado do SECURITY.md, nunca issue pública.
+
+Como o tratamento acontece no aparelho, apagar os dados locais do navegador encerra o tratamento; o encarregado não tem cópia para entregar, corrigir ou excluir.
