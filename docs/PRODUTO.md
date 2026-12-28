@@ -105,3 +105,32 @@ Objetivo mensurável: toda conferência com divisor do período certo, parâmetr
 | RH da empresa | recebe pedido educado de memória em vez de acusação genérica | modelo de pedido pronto para copiar | suposição testável: o pedido cita período e divisor |
 | mantenedor | atualiza parâmetros só com regra confirmada | parâmetros editáveis e rotulados | suposição testável: parâmetro nunca aparece como regra oficial |
 | sindicato ou advogado | recebe caso já organizado quando a simulação não basta | relatório com fonte, parâmetros e limites | suposição testável: o relatório declara o que não considera |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 28/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: conferência do holerite do mês seguinte à virada, já com a jornada de 42 horas e o divisor novo o mês inteiro. Ponto de entrada real na tela do resultado antes contra depois, junto ao carimbo Confere, A menor ou A maior de dezembro, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: quem conferiu dezembro partido ao meio quer conferir o primeiro mês inteiro na regra nova sem remontar a conta.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso superarem os cliques sem pedido e vierem de conferências com carimbo A menor ou A maior; expostos, cliques e pedidos anotados antes de decidir, sem salário digitado sair do aparelho.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 28/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: versão sindicato e escritório do Jornada Confere, com conferência de vários holerites da mesma escala e relatório do erro clássico do divisor velho. Unidade de cobrança declarada: reais por mês, por posto de conferência. Perfil e tamanho da amostra: sindicato, associação de categoria e escritório que confere holerite de muita gente na virada da jornada; amostra alvo declarada como estimativa de coleta: 20 respondentes desse perfil, sem amostra coletada até 28/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor mensal por posto você duvidaria que o divisor de cada período é aplicado na data certa da virada?
+2. Barato: a partir de que valor a versão pareceria barata diante de conferir holerite por holerite na calculadora?
+3. Caro: a partir de que valor ela começaria a parecer cara, mas ainda cogitável durante os meses da transição?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e voltaria à conferência manual de cada escala?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
