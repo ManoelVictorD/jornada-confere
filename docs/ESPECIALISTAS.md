@@ -91,3 +91,32 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `73cd8ee8ba4784fb445
 ## Passada ESP-08 a ESP-14 de 2026-12-28, frente B
 
 Base conferida no remoto: `73f899b8a5ccc8797f715a50581b75443c2103e5`. O que esta PWA de escala e holerite recebeu: configuração de construção aprovada e achados triados em docs/BUILD-CONFIG.md (ESP-12), encarregado do artigo 41 nomeado no PRIVACY.md pelo fluxo local de salário e folgas (ESP-13) e lista de verificação executável da conferência semanal de 42 horas e 2 folgas (ESP-14). O que não se aplica, nomeado um a um: desktop Electron não existe aqui, o docs/DESKTOP.md é só molde (ESP-08); firmware e dispositivo também não, o cálculo mora no navegador (ESP-09); processo servidor para drenar não há, e a decisão com números e gatilho ficou em docs/SLO.md (ESP-10); redirecionamento por parâmetro não foi achado na busca do código, o frame-buster só retorna à própria página (ESP-11).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Sem imagem de conteúdo na página |
+| ESP-16 título por vista | PASSA | Título único e descritivo conferido |
+| ESP-17 exceção não ignorada | PASSA | Capturas vazias da QA viraram aviso nomeado |
+| ESP-18 ambiente documentado | PASSA | .env.example novo, .gitignore já protegia |
+| ESP-19 revisão de dependência | PASSA | Conferida no CI, severidade alta bloqueia |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Sem modelo, cálculo determinístico |
+
+A busca de imagem de conteúdo varreu a página, o código e o CSS: o
+que existe de raster é ícone do manifesto e captura de tela da
+instalação, nenhum elemento de imagem no corpo da conferência, então
+não há superfície para srcset e sizes (ESP-15). O título da página
+única já dizia o que a pessoa confere, escala e holerite na jornada
+de 42 horas, e foi mantido (ESP-16). As duas limpezas de rota da QA
+visual que engoliam o erro em silêncio agora registram aviso com
+nome da ferramenta e mensagem (ESP-17). Nasceu o .env.example com as
+variáveis das ferramentas de verificação, sem valor real, e o
+.gitignore já trazia a proteção com a exceção do exemplo (ESP-18). A
+revisão de dependência do CI foi lida no conteúdo: só em pull
+request, ação fixada por SHA completo e bloqueio em severidade alta
+(ESP-19). O critério de chamado do SLO amarra urgência, ação
+possível e impacto visível ao erro de jornada publicada (ESP-20).
+Não há treino nem inferência: a conta da escala é regra fixa sobre o
+que a pessoa digita, sem esquema de modelo para validar (ESP-21).
