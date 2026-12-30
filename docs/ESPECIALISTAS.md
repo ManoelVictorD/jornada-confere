@@ -120,3 +120,7 @@ request, ação fixada por SHA completo e bloqueio em severidade alta
 possível e impacto visível ao erro de jornada publicada (ESP-20).
 Não há treino nem inferência: a conta da escala é regra fixa sobre o
 que a pessoa digita, sem esquema de modelo para validar (ESP-21).
+
+## ESP-01 Produto: passada de 30/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `270bb4a332cd162c7ba0da9ccb46e9d8c6d6959c` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 30/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, a prática que faltava neste repo segundo a matriz da passada de 29/12/2026: análise conjunta de escolha com atributos e níveis reais do produto, combinações proibidas declaradas antes da coleta, tarefa repetida de escolha entre perfis completos com opção de nenhum, hipótese declarada, perfil e tamanho de amostra alvo como estimativa de coleta, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo de entregar cada nível e teste real de compra ou uso. Registro declarado não executado e sem coleta até 30/12/2026; nenhum número, usuário, métrica, demanda ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.

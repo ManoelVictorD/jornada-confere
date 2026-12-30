@@ -134,3 +134,24 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta de escolha (passada de 30/12/2026)
+
+Decisão que a análise precisa sustentar: definir o pacote de conferência da escala e do holerite na jornada de 42 horas que trabalhador e pequeno empregador escolheriam na virada do divisor. Registro sem número inventado: atributo e nível abaixo são do produto real já descrito neste documento, hipótese aparece como hipótese e nenhum respondente, escolha, demanda ou preço é afirmado como fato. Fonte: Stanford Graduate School of Business, Conjoint Analysis in Marketing Research: A Review of New Developments, Working Paper 1070.
+
+Atributos poucos e independentes, com níveis realistas e concretos:
+- conferência: só dezembro partido entre regra velha e nova; dezembro mais o primeiro mês inteiro na jornada nova; os dois mais escala com as 2 folgas conferida semana a semana.
+- resultado: carimbo Confere, A menor ou A maior; carimbo mais conta aberta do divisor de 220 para 210; os dois mais texto pronto para perguntar ao empregador.
+- acompanhamento: conferência única; lembrete do holerite do mês seguinte; lembrete mais histórico dos meses conferidos no aparelho.
+- preço: três níveis em reais por mês por trabalhador ou por empresa pequena, fixados antes da coleta a partir da faixa de percepção quando ela existir, sem valor afirmado nesta seção.
+
+Combinações impossíveis ou proibidas declaradas antes da coleta: perfil que afirme diferença devida sem mostrar a conta do divisor é proibido, assim como nível que envie holerite para servidor sem necessidade declarada. Perfil combinado fora dessas proibições é montado só com os níveis acima, sem nível novo criado na hora da tarefa.
+
+Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completos da conferência ou nenhum deles, imaginando receber o holerite de dezembro e o do mês seguinte. A opção de nenhum fica sempre visível, porque recusar todos os perfis é resposta real e não erro de coleta. A ordem dos perfis e das tarefas varia entre respondentes para a posição não virar atributo escondido.
+
+- Hipótese declarada antes da coleta: quem confere o próprio holerite valoriza a conta aberta e o texto para perguntar ao empregador acima de guardar histórico de meses.
+- Perfil e tamanho da amostra: trabalhador com escala e holerite afetados pela virada e pequeno empregador que monta a escala; amostra alvo declarada como estimativa de coleta: 40 respondentes desse perfil, sem coleta até 30/12/2026.
+- Leitura só após a coleta: utilidades parciais estimadas por nível e importância relativa de cada atributo lida pela amplitude entre seus níveis, com a contagem de escolhas de nenhum relatada junto, sem transformar preferência declarada em demanda provada.
+- Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
+- Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
+- Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
