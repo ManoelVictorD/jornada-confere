@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o marco fechado é o primeiro holerite do mês inteiro na jornada nova, depois de dezembro partido entre regra velha e nova na virada do divisor de 220 para 210, porque é nele que trabalhador e pequeno empregador conferem se a conta fechou. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- conferência de dezembro partido e do primeiro mês inteiro com a conta do divisor aberta, porque carimbo sem conta aberta não prova diferença nem ausência dela.
+- resultado em Confere, A menor ou A maior, sem afirmar valor devido sem mostrar o cálculo, porque afirmar dívida sem prova gera conflito com o empregador e descrédito do produto.
+- holerite e escala ficam no aparelho de quem confere, porque documento de salário em servidor sem necessidade é risco desproporcional.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- escala com as folgas conferida semana a semana, porque completa o quadro da jornada, mas o divisor já responde a pergunta do holerite.
+- texto pronto para perguntar ao empregador sobre a diferença encontrada, porque transforma conferência em conversa, sem ser a conferência em si.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- lembrete do holerite do mês seguinte, porque mantém o hábito de conferir, entra se sobrar janela.
+- histórico dos meses conferidos guardado no aparelho, porque mostra padrão ao longo do tempo, dispensável no marco da virada.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- cálculo de verbas rescisórias ou de horas extras de anos anteriores: exclusão registrada: outro cálculo, outra prova, fora desta janela.
+- envio automático de reclamação ao empregador ou a órgão: exclusão registrada: quem decide reclamar é o trabalhador, com a conta na mão.
+
+Apertou até o holerite do mês inteiro, histórico e lembrete saem antes de qualquer corte na conta aberta do divisor: escopo cede, o marco não. Reclassificação só registrada aqui, com motivo, para o item excluído não reaparecer informalmente.
